@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-09",
+  "generated": "2026-11-23",
   "source": "https://ancientlibrary.org",
   "greek_source": "SBLGNT (Society of Biblical Literature Greek New Testament)",
   "translation": {
@@ -59,7 +59,7 @@
       "name": "Epistle to the Romans",
       "greek_title": "Πρὸς Ῥωμαίους",
       "chapters": 16,
-      "verses": 430,
+      "verses": 433,
       "greek_source": "SBLGNT",
       "subcategory": "pauline_epistle"
     },
