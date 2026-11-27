@@ -9,7 +9,7 @@
   margin: 0.7in 0.8in;
   @bottom-right {
     content: counter(page) " / " counter(pages);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Times New Roman", Times, "Liberation Serif", serif;
     font-size: 8pt;
     color: #888;
   }
@@ -21,7 +21,7 @@ body {
   margin: 0;
   color: #111;
   background: #fff;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
   font-size: 10.5pt;
   line-height: 1.4;
 }

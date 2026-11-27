@@ -24,7 +24,7 @@
         {% if projects %}<li><a href="#research">Research</a></li>{% endif %}
         {% if education %}<li><a href="#education">Education</a></li>{% endif %}
         {% if ventures or employment %}<li><a href="#experience">Experience</a></li>{% endif %}
-        {% if languages or skills %}<li><a href="#skills">Skills</a></li>{% endif %}
+        {% if languages or skills %}<li><a href="#skills">{{ "Skills" if skills else "Languages" }}</a></li>{% endif %}
         {% if service %}<li><a href="#service">Service</a></li>{% endif %}
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -45,7 +45,7 @@
             <a class="btn btn--primary screen-only" href="assets/CV.pdf">Download CV (PDF)</a>
             {% if basics.email %}<a class="btn contact-link" href="mailto:{{ basics.email }}">{{ basics.email }}</a>{% endif %}
             {% if basics.phone %}<span class="btn contact-link print-only">{{ basics.phone }}</span>{% endif %}
-            {% for link in links if link.url %}<a class="btn contact-link" href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+            {% for link in links if link.url %}<a class="btn contact-link" href="{{ link.url }}">{{ link.label }}<span class="print-only">: {{ link.url | replace("https://orcid.org/", "") | replace("https://", "") }}</span></a>{% endfor %}
           </div>
         </div>
       </div>
@@ -142,7 +142,7 @@
     {% if languages or skills %}
     <section id="skills" class="section">
       <div class="container">
-        <h2 class="section__title">Languages &amp; Skills</h2>
+        <h2 class="section__title">{% if languages and skills %}Languages &amp; Skills{% elif languages %}Languages{% else %}Skills{% endif %}</h2>
 
         {% if languages %}
         {% for group, items in languages.items() %}

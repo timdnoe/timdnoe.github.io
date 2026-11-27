@@ -122,8 +122,8 @@ other:
     what: "Software engineering"
     note: "Freelance and independent full-stack development, including web applications and content-delivery systems."
 
-skills:
-  programming: [Python, JavaScript, Claude Code]
+# skills:
+  # programming: [Python, JavaScript, Claude Code]
 
 service:
   Volunteer:
