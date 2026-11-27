@@ -42,6 +42,18 @@ jobs:
             libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz0b \
             fonts-liberation fonts-dejavu-core
 
+      # The PDF is set in Times New Roman (print.css). Ubuntu does not ship it,
+      # so install Microsoft's core fonts; the preseed line accepts their EULA.
+      # The check fails the build rather than silently falling back to
+      # Liberation Serif if the font download did not succeed.
+      - name: Install Times New Roman
+        run: |
+          echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" \
+            | sudo debconf-set-selections
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ttf-mscorefonts-installer
+          fc-cache -f
+          fc-list | grep -qi "Times New Roman"
+
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
