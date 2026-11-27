@@ -6,29 +6,33 @@
 #   - Wrap your own name in **double asterisks** to bold it in lists.
 #   - Delete or duplicate list items freely; empty sections are hidden.
 #   - ">" starts a folded paragraph (line breaks become spaces).
+#   - The "summary" paragraph and the Contact section show on the website
+#     only; the PDF leaves them out.
 # =============================================================================
 
 basics:
   name: Timothy Noe
   title: ThM Candidate in Biblical Studies (New Testament)
   affiliation: Princeton Theological Seminary
-  location: Piscataway, NJ
+  location: Princeton, NJ
   email: timothy.daniel.noe@gmail.com
   phone: 848-239-0076          # shown on the PDF only, not the public website
-  tagline: >
-    New Testament philology and the earliest Christian literature, with computational methods
-  interests: Jesus tradition > Paul > the Post-apostolic generation
+  website: timothynoe.com      # shown on the PDF only
+  interests: >
+    Language and intertextuality, Synoptics, Paul, Letters of Ignatius;
+    computational and corpus-based philology.
+  # Website only (hidden in the PDF).
   summary: >
     I am a ThM candidate in Biblical Studies, New Testament, at Princeton Theological Seminary.
-    My research focuses on the linguistic and intertextual development of the earliest 
+    My research focuses on the linguistic and intertextual development of the earliest
     Christian writings (the Jesus tradition in the Gospels, the letters of Paul, and the
     Apostolic Fathers) working closely from the Greek alongside Hebrew and Latin.
-    To this research I bring computational and corpus-philological methods, best represented 
+    To this research I bring computational and corpus-philological methods, best represented
     by Ancient Library, a morphologically tagged multilingual corpus with robust search capabilities.
     I am also the author of the Terebinth Translation, a syntactically transparent English
     translation of the Greek New Testament. My previous training in physics at Duke grounds my work
     in rigorous quantitative method.
-    
+
 
 # Profile links. Add a url to show a link; leave "" to hide it.
 links:
@@ -37,100 +41,113 @@ links:
   - label: LinkedIn
     url: ""
 
+# Optional per degree: note, advisor, thesis.
 education:
   - period: "2026–2027"
-    what: "ThM, Biblical Studies"
+    what: "ThM, Biblical Studies (New Testament)"
     where: "Princeton Theological Seminary"
-    note: "New Testament focus"
+    note: "expected May 2027"
   - period: "2024–2026"
-    what: "M.A., Religious Studies"
+    what: "M.A., Religious Studies (New Testament)"
     where: "Rutgers University"
-    note: "New Testament focus · GPA 4.0"
-    thesis: "Self-Mastery in New Testament"
-    advisor: "Emma Wasserman"
-    link: "placeholder.com"
+    note: "GPA 4.0"
+    advisor: "Prof. Emma Wasserman"
+    thesis: "Temptation as Self-Mastery Innovation in James"
   - period: "2019–2021"
-    what: "M.P.A., Public Administration"
+    what: "M.P.A."
     where: "University of Nevada, Las Vegas"
   - period: "2009–2013"
     what: "B.A., Physics"
     where: "Duke University"
-    note: "Philosophy minor"
-  
-
-# Independent research and synthesis projects.
-# Optional per project:
-#   url:   makes the title a clickable link to the project.
-#   links: a list of extra labeled links, e.g.
-#            links:
-#              - { label: GitHub, url: https://github.com/timdnoe/... }
-#              - { label: Paper,  url: https://... }
-# Display this section under a heading like "Research & Digital Humanities"
-# rather than just "Projects" — it frames the work as scholarship.
-projects:
-  - title: Ancient Library
-    url: https://ancientlibrary.org
-    role: Creator, encoder, and developer
-    years: 2025–present 
-    desc: >
-      A multilingual digital corpus of ancient sacred and cognate texts in
-      Hebrew, Greek, and Latin, encoded with full morphological tagging and
-      lemmatization and served through lemma-based concordance search,
-      cross-reference linking, and aligned original-and-translation parallel
-      editions.
-
-  - title: Terebinth Translation of the New Testament
-    url: "https://timothynoe.com/tb/"
-    role: Translator and editor
-    years: 2022–present
-    status: "In progress"
-    desc: >
-      An original, syntactically transparent English translation of the New
-      Testament that mirrors the word order, clause structure, and grammatical
-      relationships of the underlying Greek, intended as a study resource for
-      scholars and advanced students working directly with the Greek text.
+    note: "minor in Philosophy"
 
 languages:
   ancient:
-    - "Biblical Greek — advanced reading proficiency"
-    - "Biblical Hebrew — intermediate reading proficiency"
-    - "Latin — intermediate reading proficiency"
-    - "Syriac — introductory (summer intensive)"
+    - "Greek (Koine and Attic): advanced reading. 7 semesters of coursework, 4 on Attic texts"
+    - "Biblical Hebrew: intermediate reading. 4 semesters of coursework"
+    - "Latin: intermediate reading. 4 semesters of coursework"
+    - "Syriac: introductory. Summer intensive with The Syriac Institute, 2026"
   modern:
-    - "German — PASS on Graduate Language Proficiency Exam at Rutgers University, July 11, 2026"
-    - "French — elementary"
-    - "Italian — proficient (reading and conversation)"
-    - "Spanish — basic"
+    - "German: reading (Graduate Language Proficiency Exam, Rutgers University, 2026)"
+    - "French: elementary reading"
+    - "Italian: proficient, reading and conversation"
+    - "Spanish: basic"
+
+# Research and digital projects.
+# Optional per project:
+#   url:     makes the title a clickable link (and prints the address in the PDF).
+#   role, years: shown after the title.
+#   desc:    one short paragraph.
+#   details: a list of one-line facts (scope, sources, status).
+#   links:   extra labeled links, e.g.
+#              links:
+#                - { label: GitHub, url: https://github.com/timdnoe/... }
+projects:
+  - title: Ancient Library
+    url: https://ancientlibrary.org
+    role: creator and developer
+    years: 2025–present
+    desc: >
+      A morphologically tagged, lemmatized corpus of ancient texts with lemma-based concordance search, cross-reference
+      linking and aligned original-and-translation editions.
+    details:
+      - "Scope: about 3,175 works in Greek, Hebrew, Aramaic, Latin, Syriac and Coptic"
+      - "Sources and method: Base texts are public-domain or openly licensed structured editions"
+
+  - title: Terebinth Translation of the New Testament
+    url: "https://timothynoe.com/tb/"
+    role: translator
+    years: 2022–present
+    desc: >
+      A form-for-form translation reliably passing the underlying forms of the
+      Greek into English, created as a study aid for readers working from the
+      Greek text.
+
+  - title: Antioch Bible
+    role: English Translation Committee member
+    years: 2026–present
+
+  - title: "Beth Mardutho: The Syriac Institute"
+    role: volunteer web developer
+    years: 2026–present
+
+honors:
+  - "ThM Scholarship, Princeton Theological Seminary, 2026"
 
 teaching:
-  - period: "2025"
-    what: "Teaching Assistant — Religions of the 'Western' World"
+  - period: "Fall 2025"
+    what: "Teaching Assistant — Religions of the \"Western\" World"
     where: "Rutgers University"
-    note: "Graded student work and assessments; contributed to course structure and materials; supported instruction for an undergraduate survey."
+  - period: "2024–present"
+    what: "Catechist (5th grade)"
+    where: "Our Lady of Fatima, Piscataway, NJ"
 
-committees:
-  - period: "2026–present"
-    what: "English Translation Committee for Antioch Bible"
-    # note: "Planning and executing an annual parish event celebrating the cultural heritage of the parish community."
+professional:
+  - period: "2023–present"
+    what: "Product Engineer"
+    where: "TruGuide, remote"
+  - period: "2025"
+    what: "Research Assistant"
+    where: "Rutgers University, New Brunswick, NJ"
+  - period: "2023–2025"
+    what: "Freelance Software Engineer"
+    where: "FullStackRemote, remote"
+  - period: "2019–2022"
+    what: "Developer of Digital Strategy & Nonprofit Resources"
+    where: "Humanity's Team, remote"
+  - period: "2013–2018"
+    what: "Entrepreneur"
+    where: "Blue House Headphones, remote"
+
+# Not shown yet: no template section renders this.
 memberships:
   # - what: "Society of Biblical Literature (SBL)"
   # - what: "Catholic Biblical Association (CBA)"
 
-# Ventures you founded.
-other:
-  - period: "2023–present"
-    what: "Software engineering"
-    note: "Freelance and independent full-stack development, including web applications and content-delivery systems."
-
-# skills:
-  # programming: [Python, JavaScript, Claude Code]
-
 service:
-  Volunteer:
-    - "Beth Mardutho Institute — Web Developer (2026–present)"
-    - "Knights of Columbus — Chapter EFF Director (Evangelization, Faith & Formation) (2025–present)"
-    - "St. Joseph's Catholic Church, Las Vegas — food recovery and meal service (2018–2019)"
-  Church:
-    - "Our Lady of Fatima, Piscataway, NJ (2024–present) — Catechist (5th grade); Lector (weekly Mondays and Fridays, monthly Sundays); Heritage Day Committee"
+  - "Knights of Columbus, Chapter Director for Evangelization, Faith and Formation, 2025–present"
+  - "Our Lady of Fatima, Piscataway, NJ: lector and Heritage Day Committee, 2024–present"
+  - "St. Joseph's Catholic Church, Las Vegas: food recovery and meal service, 2018–2019"
 
+# Website Contact section only (hidden in the PDF).
 citizenship: [United States, Italy]

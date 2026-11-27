@@ -42,7 +42,7 @@ a { color: #1a3a5a; text-decoration: none; }
 .hero__name { font-size: 22pt; margin: 0 0 2pt; letter-spacing: 0.2pt; }
 .hero__role { font-size: 11.5pt; font-weight: bold; margin: 0 0 1pt; color: #222; }
 .hero__affil { margin: 0 0 3pt; color: #333; }
-.hero__tagline { margin: 0 0 5pt; color: #444; font-style: italic; }
+.hero__tagline { margin: 0 0 5pt; color: #333; }
 
 /* contact line: render the link "buttons" as plain inline text */
 .hero__links { display: block; font-size: 9.5pt; color: #333; }
@@ -95,6 +95,9 @@ p { margin: 0 0 4pt; }
 .card__title { font-weight: bold; margin: 0; }
 .card__desc { margin: 0; color: #333; }
 .card__links { margin: 0; font-size: 8.5pt; }
+.card__meta { font-weight: normal; }
+.card__details { margin: 1pt 0 0; padding-left: 14pt; color: #333; }
+.card__details li { padding: 0; }
 
 /* language / skill rows: inline label + values */
 .skillrow { display: block; padding: 1pt 0; page-break-inside: avoid; }

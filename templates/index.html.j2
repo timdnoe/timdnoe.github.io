@@ -21,10 +21,10 @@
       </button>
       <ul class="nav__menu" id="nav-menu">
         {% if basics.summary %}<li><a href="#about">About</a></li>{% endif %}
-        {% if projects %}<li><a href="#research">Research</a></li>{% endif %}
         {% if education %}<li><a href="#education">Education</a></li>{% endif %}
-        {% if ventures or employment %}<li><a href="#experience">Experience</a></li>{% endif %}
-        {% if languages or skills %}<li><a href="#skills">{{ "Skills" if skills else "Languages" }}</a></li>{% endif %}
+        {% if languages %}<li><a href="#languages">Languages</a></li>{% endif %}
+        {% if projects %}<li><a href="#research">Research</a></li>{% endif %}
+        {% if teaching or professional %}<li><a href="#experience">Experience</a></li>{% endif %}
         {% if service %}<li><a href="#service">Service</a></li>{% endif %}
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -40,20 +40,21 @@
           <h1 class="hero__name">{{ basics.name }}</h1>
           {% if basics.title %}<p class="hero__role">{{ basics.title }}</p>{% endif %}
           {% if basics.affiliation %}<p class="hero__affil">{{ basics.affiliation }}{% if basics.location %} &middot; {{ basics.location }}{% endif %}</p>{% endif %}
-          {% if basics.tagline %}<p class="hero__tagline">{{ basics.tagline }}</p>{% endif %}
+          {% if basics.interests %}<p class="hero__tagline"><strong>Research interests:</strong> {{ basics.interests }}</p>{% endif %}
           <div class="hero__links">
             <a class="btn btn--primary screen-only" href="assets/CV.pdf">Download CV (PDF)</a>
             {% if basics.email %}<a class="btn contact-link" href="mailto:{{ basics.email }}">{{ basics.email }}</a>{% endif %}
             {% if basics.phone %}<span class="btn contact-link print-only">{{ basics.phone }}</span>{% endif %}
+            {% if basics.website %}<span class="btn contact-link print-only">{{ basics.website }}</span>{% endif %}
             {% for link in links if link.url %}<a class="btn contact-link" href="{{ link.url }}">{{ link.label }}<span class="print-only">: {{ link.url | replace("https://orcid.org/", "") | replace("https://", "") }}</span></a>{% endfor %}
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================== ABOUT ============================== -->
+    <!-- ====================== ABOUT (website only) ====================== -->
     {% if basics.summary %}
-    <section id="about" class="section">
+    <section id="about" class="section screen-only">
       <div class="container">
         <h2 class="section__title">About</h2>
         <p>{{ basics.summary }}</p>
@@ -61,27 +62,9 @@
     </section>
     {% endif %}
 
-    <!-- ====================== RESEARCH & PROJECTS ======================= -->
-    {% if projects %}
-    <section id="research" class="section section--alt">
-      <div class="container">
-        <h2 class="section__title">Research &amp; Projects</h2>
-        <ul class="cards">
-          {% for p in projects %}
-          <li class="card">
-            <p class="card__title">{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
-            {% if p.desc %}<p class="card__desc">{{ p.desc }}</p>{% endif %}
-            {% if p.links %}<p class="card__links">{% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>{% endif %}
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </section>
-    {% endif %}
-
     <!-- ============================ EDUCATION =========================== -->
     {% if education %}
-    <section id="education" class="section">
+    <section id="education" class="section section--alt">
       <div class="container">
         <h2 class="section__title">Education</h2>
         <ul class="timeline">
@@ -91,6 +74,8 @@
             <div>
               <p class="timeline__head">{{ e.what }}</p>
               <p class="timeline__sub">{{ e.where }}{% if e.note %} &middot; {{ e.note }}{% endif %}</p>
+              {% if e.advisor %}<p class="timeline__sub">Advisor: {{ e.advisor }}</p>{% endif %}
+              {% if e.thesis %}<p class="timeline__sub">Thesis: <em>{{ e.thesis }}</em></p>{% endif %}
             </div>
           </li>
           {% endfor %}
@@ -99,87 +84,84 @@
     </section>
     {% endif %}
 
-    <!-- =========================== EXPERIENCE =========================== -->
-    {% if ventures or employment %}
-    <section id="experience" class="section section--alt">
+    <!-- ============================ LANGUAGES =========================== -->
+    {% if languages %}
+    <section id="languages" class="section">
       <div class="container">
-        <h2 class="section__title">Experience</h2>
+        <h2 class="section__title">Languages</h2>
+        {% for group, items in languages.items() %}
+        <h3 class="subhead">{{ group | capitalize }}</h3>
+        <ul class="plain">{% for it in items %}<li>{{ it }}</li>{% endfor %}</ul>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
 
-        {% if ventures %}
-        <h3 class="subhead">Ventures</h3>
-        <ul class="timeline">
-          {% for v in ventures %}
-          <li class="timeline__item">
-            <span class="timeline__date">{{ v.period }}</span>
-            <div>
-              <p class="timeline__head">{{ v.what }}</p>
-              {% if v.note %}<p class="timeline__sub">{{ v.note }}</p>{% endif %}
-            </div>
+    <!-- ================== RESEARCH & DIGITAL PROJECTS =================== -->
+    {% if projects %}
+    <section id="research" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Research &amp; Digital Projects</h2>
+        <ul class="cards">
+          {% for p in projects %}
+          <li class="card">
+            <p class="card__title">{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}<span class="card__meta">{% if p.role %}, {{ p.role }}{% endif %}{% if p.years %}, {{ p.years }}{% endif %}{% if p.url %}<span class="print-only"> &middot; {{ p.url | replace("https://", "") | trim("/") }}</span>{% endif %}</span></p>
+            {% if p.desc %}<p class="card__desc">{{ p.desc }}</p>{% endif %}
+            {% if p.details %}<ul class="card__details">{% for d in p.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+            {% if p.links %}<p class="card__links">{% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>{% endif %}
           </li>
           {% endfor %}
         </ul>
-        {% endif %}
+      </div>
+    </section>
+    {% endif %}
 
-        {% if employment %}
-        <h3 class="subhead">Employment</h3>
+    <!-- ======================== HONORS & FUNDING ======================== -->
+    {% if honors %}
+    <section id="honors" class="section">
+      <div class="container">
+        <h2 class="section__title">Honors &amp; Funding</h2>
+        <ul class="plain">{% for h in honors %}<li>{{ h | mdbold }}</li>{% endfor %}</ul>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ============== TEACHING & PROFESSIONAL EXPERIENCE ================ -->
+    {% if teaching or professional %}
+    <section id="experience" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Teaching &amp; Professional Experience</h2>
+        {% for label, rows in [("Teaching", teaching), ("Professional", professional)] if rows %}
+        <h3 class="subhead">{{ label }}</h3>
         <ul class="timeline">
-          {% for j in employment %}
+          {% for j in rows %}
           <li class="timeline__item">
             <span class="timeline__date">{{ j.period }}</span>
             <div>
-              <p class="timeline__head">{{ j.what }}{% if j.where %} &middot; {{ j.where }}{% endif %}</p>
+              <p class="timeline__head">{{ j.what }}</p>
+              {% if j.where %}<p class="timeline__sub">{{ j.where }}</p>{% endif %}
               {% if j.note %}<p class="timeline__sub">{{ j.note }}</p>{% endif %}
             </div>
           </li>
           {% endfor %}
         </ul>
-        {% endif %}
-      </div>
-    </section>
-    {% endif %}
-
-    <!-- ====================== LANGUAGES & SKILLS ======================== -->
-    {% if languages or skills %}
-    <section id="skills" class="section">
-      <div class="container">
-        <h2 class="section__title">{% if languages and skills %}Languages &amp; Skills{% elif languages %}Languages{% else %}Skills{% endif %}</h2>
-
-        {% if languages %}
-        {% for group, items in languages.items() %}
-        <div class="skillrow">
-          <span class="skillrow__label">{{ group | capitalize }}</span>
-          <ul class="tags">{% for it in items %}<li class="tag">{{ it }}</li>{% endfor %}</ul>
-        </div>
         {% endfor %}
-        {% endif %}
-
-        {% if skills %}
-        {% for group, items in skills.items() %}
-        <div class="skillrow">
-          <span class="skillrow__label">{{ group }}</span>
-          <ul class="tags">{% for it in items %}<li class="tag">{{ it }}</li>{% endfor %}</ul>
-        </div>
-        {% endfor %}
-        {% endif %}
       </div>
     </section>
     {% endif %}
 
     <!-- ============================= SERVICE ============================ -->
     {% if service %}
-    <section id="service" class="section section--alt">
+    <section id="service" class="section">
       <div class="container">
         <h2 class="section__title">Service</h2>
-        {% for group, items in service.items() %}
-        <h3 class="subhead">{{ group }}</h3>
-        <ul class="plain">{% for s in items %}<li>{{ s | mdbold }}</li>{% endfor %}</ul>
-        {% endfor %}
+        <ul class="plain">{% for s in service %}<li>{{ s | mdbold }}</li>{% endfor %}</ul>
       </div>
     </section>
     {% endif %}
 
-    <!-- ============================ CONTACT ============================= -->
-    <section id="contact" class="section">
+    <!-- ===================== CONTACT (website only) ===================== -->
+    <section id="contact" class="section section--alt screen-only">
       <div class="container">
         <h2 class="section__title">Contact</h2>
         <p>The best way to reach me is by email:
@@ -189,7 +171,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer screen-only">
     <div class="container site-footer__inner">
       <p>&copy; <span id="year">{{ year }}</span> {{ basics.name }}.</p>
     </div>
