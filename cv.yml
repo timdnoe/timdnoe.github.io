@@ -69,9 +69,9 @@ languages:
     - "Syriac: introductory. Summer intensive with The Syriac Institute, 2026"
   modern:
     - "German: reading (Graduate Language Proficiency Exam, Rutgers University, 2026)"
-    - "French: elementary reading"
+    - "French: basic reading"
     - "Italian: proficient, reading and conversation"
-    - "Spanish: basic"
+    - "Spanish: basic reading and speaking"
 
 # Research and digital projects.
 # Optional per project:
@@ -92,20 +92,21 @@ projects:
       linking and aligned original-and-translation editions.
     details:
       - "Scope: about 3,175 works in Greek, Hebrew, Aramaic, Latin, Syriac and Coptic"
-      - "Sources and method: Base texts are public-domain or openly licensed structured editions"
+      - "Sources: public-domain or openly licensed structured editions"
+      - "Method: morphology from established datasets where available (MorphGNT, Open Scriptures Hebrew Bible, ETCBC, CATSS, Coptic SCRIPTORIUM); other texts tagged automatically with Stanza, with ongoing correction of Greek lemmas against Liddell and Scott"
 
   - title: Terebinth Translation of the New Testament
     url: "https://timothynoe.com/tb/"
     role: translator
     years: 2022–present
     desc: >
-      A form-for-form translation reliably passing the underlying forms of the
-      Greek into English, created as a study aid for readers working from the
+      A complete NT translation rendering the Greek form-for-form into English, created as a study aid for readers working from the
       Greek text.
 
   - title: Antioch Bible
     role: English Translation Committee member
     years: 2026–present
+    desc: Reviewer of the English translation of Jeremiah.
 
   - title: "Beth Mardutho: The Syriac Institute"
     role: volunteer web developer
@@ -118,6 +119,7 @@ teaching:
   - period: "Fall 2025"
     what: "Teaching Assistant — Religions of the \"Western\" World"
     where: "Rutgers University"
+    note: "Graded assignments, took attendance, and assisted the professor during lectures and group discussions."
   - period: "2024–present"
     what: "Catechist (5th grade)"
     where: "Our Lady of Fatima, Piscataway, NJ"
@@ -129,6 +131,7 @@ professional:
   - period: "2025"
     what: "Research Assistant"
     where: "Rutgers University, New Brunswick, NJ"
+    note: "Reviewed the English translation of De singularitate clericorum with Dr. Diane Fruchtman."
   - period: "2023–2025"
     what: "Freelance Software Engineer"
     where: "FullStackRemote, remote"
@@ -136,7 +139,7 @@ professional:
     what: "Developer of Digital Strategy & Nonprofit Resources"
     where: "Humanity's Team, remote"
   - period: "2013–2018"
-    what: "Entrepreneur"
+    what: "Founder"
     where: "Blue House Headphones, remote"
 
 # Not shown yet: no template section renders this.
