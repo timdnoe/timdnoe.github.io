@@ -6,12 +6,12 @@
 
 @page {
   size: Letter;            /* change to A4 if you prefer */
-  margin: 0.7in 0.8in;
+  margin: 0.6in 0.8in;
   @bottom-right {
-    content: counter(page) " / " counter(pages);
+    content: counter(page);   /* template overrides this with "Surname N" */
     font-family: "Times New Roman", Times, "Liberation Serif", serif;
     font-size: 8pt;
-    color: #888;
+    color: #000;
   }
 }
 
@@ -19,14 +19,14 @@
 
 body {
   margin: 0;
-  color: #111;
+  color: #000;
   background: #fff;
   font-family: "Times New Roman", Times, "Liberation Serif", serif;
   font-size: 10.5pt;
   line-height: 1.4;
 }
 
-a { color: #1a3a5a; text-decoration: none; }
+a { color: inherit; text-decoration: none; }
 
 /* ---- hide the website chrome that has no place in a PDF ---- */
 .site-header,
@@ -40,21 +40,21 @@ a { color: #1a3a5a; text-decoration: none; }
 .hero { padding: 0 0 6pt; border-bottom: 1.5pt solid #333; margin-bottom: 10pt; }
 .hero__inner { display: block; }
 .hero__name { font-size: 22pt; margin: 0 0 2pt; letter-spacing: 0.2pt; }
-.hero__role { font-size: 11.5pt; font-weight: bold; margin: 0 0 1pt; color: #222; }
-.hero__affil { margin: 0 0 3pt; color: #333; }
-.hero__tagline { margin: 0 0 5pt; color: #333; }
+.hero__role { font-size: 11.5pt; font-weight: bold; margin: 0 0 1pt; color: #000; }
+.hero__affil { margin: 0 0 3pt; color: #000; }
+.hero__tagline { margin: 0 0 5pt; color: #000; }
 
 /* contact line: render the link "buttons" as plain inline text */
-.hero__links { display: block; font-size: 9.5pt; color: #333; }
+.hero__links { display: block; font-size: 9.5pt; color: #000; }
 .hero__links .btn {
   display: inline;
   border: 0;
   padding: 0;
   background: none;
-  color: #1a3a5a;
+  color: #000;
   white-space: nowrap;
 }
-.hero__links .contact-link + .contact-link::before { content: "  ·  "; color: #999; }
+.hero__links .contact-link + .contact-link::before { content: "  ·  "; color: #000; }
 
 /* ---------------------------- sections ---------------------------- */
 .section { padding: 0; margin: 0 0 11pt; }
@@ -76,7 +76,7 @@ a { color: #1a3a5a; text-decoration: none; }
   page-break-after: avoid;
 }
 p { margin: 0 0 4pt; }
-.muted { color: #666; }
+.muted { color: #000; }
 
 /* tags become a comma-free inline run */
 .tags { list-style: none; padding: 0; margin: 0; display: inline; }
@@ -87,16 +87,16 @@ p { margin: 0 0 4pt; }
   background: none;
   font-size: 10.5pt;
 }
-.tags .tag + .tag::before { content: " · "; color: #999; }
+.tags .tag + .tag::before { content: " · "; color: #000; }
 
 /* project cards become a tight list in print */
 .cards { list-style: none; padding: 0; margin: 0; }
-.card { border: 0; padding: 0; margin: 0 0 5pt; page-break-inside: avoid; }
-.card__title { font-weight: bold; margin: 0; }
-.card__desc { margin: 0; color: #333; }
+.card { border: 0; padding: 0; margin: 0 0 5pt; }
+.card__title { font-weight: bold; margin: 0; page-break-after: avoid; }
+.card__desc { margin: 0; color: #000; }
 .card__links { margin: 0; font-size: 8.5pt; }
 .card__meta { font-weight: normal; }
-.card__details { margin: 1pt 0 0; padding-left: 14pt; color: #333; }
+.card__details { margin: 1pt 0 0; padding-left: 14pt; color: #000; }
 .card__details li { padding: 0; }
 
 /* language / skill rows: inline label + values */
@@ -108,18 +108,18 @@ p { margin: 0 0 4pt; }
 .pub-list { padding-left: 16pt; margin: 0; }
 .pub { margin: 0 0 6pt; page-break-inside: avoid; }
 .pub__title { font-weight: bold; margin: 0; }
-.pub__meta { margin: 0; color: #333; }
+.pub__meta { margin: 0; color: #000; }
 .pub__links { margin: 0; font-size: 8.5pt; }
 
 /* timelines (education / appointments) */
 .timeline, .plain { list-style: none; padding: 0; margin: 0; }
 .timeline__item { display: flex; gap: 12pt; padding: 2pt 0; page-break-inside: avoid; }
-.timeline__date { flex: 0 0 88pt; color: #555; font-size: 9.5pt; }
+.timeline__date { flex: 0 0 88pt; color: #000; font-size: 9.5pt; }
 .timeline__head { font-weight: bold; margin: 0; }
-.timeline__sub { color: #333; margin: 0; }
+.timeline__sub { color: #000; margin: 0; }
 .plain li { padding: 1.5pt 0; page-break-inside: avoid; }
 
 /* footer: keep only the copyright line, drop nav/testament link */
 .site-footer { border-top: 0.5pt solid #ccc; margin-top: 10pt; padding-top: 4pt; }
 .site-footer__inner { display: block; }
-.site-footer p { font-size: 8.5pt; color: #777; margin: 0; }
+.site-footer p { font-size: 8.5pt; color: #000; margin: 0; }

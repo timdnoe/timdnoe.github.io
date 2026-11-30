@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="styles.css" media="screen">
   <link rel="stylesheet" href="print.css" media="print">
+  <style media="print">@page { @bottom-right { content: "{{ basics.name.split() | last }} " counter(page); } }</style>
 </head>
 <body>
   <header class="site-header">
