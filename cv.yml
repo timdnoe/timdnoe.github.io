@@ -5,7 +5,8 @@
 # Tips:
 #   - In list items and notes, **double asterisks** make bold and *single asterisks* make italics.
 #   - Delete or duplicate list items freely; empty sections are hidden.
-#   - ">" starts a folded paragraph (line breaks become spaces).
+#   - ">" starts a folded paragraph (line breaks become spaces; a blank line
+#     starts a new paragraph in the website About text).
 #   - The "summary" paragraph and the Contact section show on the website
 #     only; the PDF leaves them out.
 # =============================================================================
@@ -19,16 +20,23 @@ basics:
   phone: 848-239-0076          # shown on the PDF only, not the public website
   website: timothynoe.com      # shown on the PDF only
   interests: >
-    Synoptics, Paul, Letters of Ignatius; lemma-based lexical analysis,  
+    Synoptics, Paul, Letters of Ignatius; ancient philosophy in early Christian texts; lemma-based lexical analysis,
     computational and corpus-based philology.
   # Website only (hidden in the PDF).
   summary: >
     I am a ThM candidate in Biblical Studies, New Testament, at Princeton Theological Seminary.
-    My research focuses on the linguistic and intertextual development of the earliest
-    Christian writings (the Jesus tradition in the Gospels, the letters of Paul, and the
-    Apostolic Fathers) working closely from the Greek alongside Hebrew and Latin.
-    To this research I bring computational and corpus-philological methods, best represented
-    by Ancient Library, a morphologically tagged multilingual corpus with robust search capabilities.
+    I am interested in a wide range of NT and early Christian texts, especially the Synoptic Gospels, Paul, and Ignatius. 
+    Methodologically, I am most interested in linguistic tracking of the trajectories of lemmata across time. 
+    To assist with this process, I’ve created AncientLibrary.Org, a free searchable library of lemmatized public-domain texts 
+    centered on the NT with various philological tools to assist primary text research. 
+    
+    I am interested in the way popular philosophical ideas work in early Christian texts and, if applicable, tracking 
+    their trajectory as centered on their application within the NT. My MA thesis illustrates one such example of this, 
+    exploring the concept of “temptation” as an innovation of self-mastery 
+    represented by the lemma πειρασμός in the Letter of James. This project well-represents my broader interest in deep dives 
+    into the Greek and/or Latin philosophers who worked with a concept alongside or before the NT, affording the opportunity 
+    to bring these philosophers and their ideas into conversation with the NT. 
+
     I am also the author of the Terebinth Translation, a syntactically transparent English
     translation of the Greek New Testament. My previous training in physics at Duke grounds my work
     in rigorous quantitative method.
@@ -41,7 +49,7 @@ links:
   - label: LinkedIn
     url: ""
 
-# Optional per degree: note, advisor, thesis.
+# Optional per degree: note, also (an extra line, e.g. coursework elsewhere), advisor, thesis.
 education:
   - period: "2026–2027"
     what: "ThM, Biblical Studies (New Testament)"
@@ -51,10 +59,11 @@ education:
     what: "M.A., Religious Studies (New Testament)"
     where: "Rutgers University"
     note: "GPA 4.0"
+    also: "Including graduate coursework at Princeton Theological Seminary as a non-degree student"
     advisor: "Prof. Emma Wasserman"
     thesis: "Temptation as Self-Mastery Innovation in James"
   - period: "2019–2021"
-    what: "M.P.A."
+    what: "M.P.A., Nonprofit Management"
     where: "University of Nevada, Las Vegas"
   - period: "2009–2013"
     what: "B.A., Physics"
@@ -91,7 +100,7 @@ projects:
       A complete NT translation rendering the Greek form-for-form into English, created as a study aid for readers working from the
       Greek text.
 
-  - title: Ancient Library
+  - title: AncientLibrary.Org
     url: https://ancientlibrary.org
     role: creator and developer
     years: 2025–present

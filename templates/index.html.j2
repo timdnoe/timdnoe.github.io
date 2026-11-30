@@ -58,7 +58,8 @@
     <section id="about" class="section screen-only">
       <div class="container">
         <h2 class="section__title">About</h2>
-        <p>{{ basics.summary }}</p>
+        {% for para in basics.summary.split("\n") if para.strip() %}<p>{{ para.strip() }}</p>
+        {% endfor %}
       </div>
     </section>
     {% endif %}
@@ -75,6 +76,7 @@
             <div>
               <p class="timeline__head">{{ e.what }}</p>
               <p class="timeline__sub">{{ e.where }}{% if e.note %} &middot; {{ e.note }}{% endif %}</p>
+              {% if e.also %}<p class="timeline__sub">{{ e.also }}</p>{% endif %}
               {% if e.advisor %}<p class="timeline__sub">Advisor: {{ e.advisor }}</p>{% endif %}
               {% if e.thesis %}<p class="timeline__sub">Thesis: <em>{{ e.thesis }}</em></p>{% endif %}
             </div>
