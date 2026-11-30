@@ -3,7 +3,7 @@
 #
 # Edit ONLY this file. On push, CI regenerates index.html and assets/CV.pdf.
 # Tips:
-#   - Wrap your own name in **double asterisks** to bold it in lists.
+#   - In list items and notes, **double asterisks** make bold and *single asterisks* make italics.
 #   - Delete or duplicate list items freely; empty sections are hidden.
 #   - ">" starts a folded paragraph (line breaks become spaces).
 #   - The "summary" paragraph and the Contact section show on the website
@@ -19,7 +19,7 @@ basics:
   phone: 848-239-0076          # shown on the PDF only, not the public website
   website: timothynoe.com      # shown on the PDF only
   interests: >
-    Language and intertextuality, Synoptics, Paul, Letters of Ignatius;
+    Synoptics, Paul, Letters of Ignatius; lemma-based lexical analysis,  
     computational and corpus-based philology.
   # Website only (hidden in the PDF).
   summary: >
@@ -83,6 +83,14 @@ languages:
 #              links:
 #                - { label: GitHub, url: https://github.com/timdnoe/... }
 projects:
+  - title: Terebinth Translation of the New Testament
+    url: "https://timothynoe.com/tb/"
+    role: translator
+    years: 2022–present
+    desc: >
+      A complete NT translation rendering the Greek form-for-form into English, created as a study aid for readers working from the
+      Greek text.
+
   - title: Ancient Library
     url: https://ancientlibrary.org
     role: creator and developer
@@ -94,14 +102,6 @@ projects:
       - "Scope: about 3,175 works in Greek, Hebrew, Aramaic, Latin, Syriac and Coptic"
       - "Sources: public-domain or openly licensed structured editions"
       - "Method: morphology from established datasets where available (MorphGNT, Open Scriptures Hebrew Bible, ETCBC, CATSS, Coptic SCRIPTORIUM); other texts tagged automatically with Stanza, with ongoing correction of Greek lemmas against Liddell and Scott"
-
-  - title: Terebinth Translation of the New Testament
-    url: "https://timothynoe.com/tb/"
-    role: translator
-    years: 2022–present
-    desc: >
-      A complete NT translation rendering the Greek form-for-form into English, created as a study aid for readers working from the
-      Greek text.
 
   - title: Antioch Bible
     role: English Translation Committee member
@@ -119,10 +119,7 @@ teaching:
   - period: "Fall 2025"
     what: "Teaching Assistant — Religions of the \"Western\" World"
     where: "Rutgers University"
-    note: "Graded assignments, took attendance, and assisted the professor during lectures and group discussions."
-  - period: "2024–present"
-    what: "Catechist (5th grade)"
-    where: "Our Lady of Fatima, Piscataway, NJ"
+    note: "Graded assignments and assisted the professor during lectures and group discussions."
 
 professional:
   - period: "2023–present"
@@ -131,7 +128,7 @@ professional:
   - period: "2025"
     what: "Research Assistant"
     where: "Rutgers University, New Brunswick, NJ"
-    note: "Reviewed the English translation of De singularitate clericorum with Dr. Diane Fruchtman."
+    note: "Reviewed the English translation of *De singularitate clericorum* with Dr. Diane Fruchtman."
   - period: "2023–2025"
     what: "Freelance Software Engineer"
     where: "FullStackRemote, remote"
@@ -150,7 +147,7 @@ memberships:
 service:
   - "Baskets of Healing, Ridgewood, NJ: Founding member and Treasurer, 2025–present"
   - "Knights of Columbus, Chapter Director for Evangelization, Faith and Formation, 2025–present"
-  - "Our Lady of Fatima, Piscataway, NJ: lector and Heritage Day Committee, 2024–present"
+  - "Our Lady of Fatima, Piscataway, NJ: catechist (5th grade), lector, and Heritage Day Committee, 2024–present"
   - "St. Joseph's Catholic Church, Las Vegas: food recovery and meal service, 2018–2019"
 
 # Website Contact section only (hidden in the PDF).

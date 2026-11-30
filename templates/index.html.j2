@@ -141,7 +141,7 @@
             <div>
               <p class="timeline__head">{{ j.what }}</p>
               {% if j.where %}<p class="timeline__sub">{{ j.where }}</p>{% endif %}
-              {% if j.note %}<p class="timeline__sub">{{ j.note }}</p>{% endif %}
+              {% if j.note %}<p class="timeline__sub">{{ j.note | mdbold }}</p>{% endif %}
             </div>
           </li>
           {% endfor %}

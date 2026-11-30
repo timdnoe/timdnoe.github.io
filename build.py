@@ -22,12 +22,14 @@ OUT_HTML = ROOT / "index.html"
 OUT_PDF = ROOT / "assets" / "CV.pdf"
 
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
+_ITALIC = re.compile(r"\*(.+?)\*")
 
 
 def mdbold(text: str) -> Markup:
-    """Escape HTML, then turn **double asterisks** into <strong>…</strong>."""
+    """Escape HTML, then turn **bold** into <strong> and *italic* into <em>."""
     escaped = html.escape(str(text))
-    return Markup(_BOLD.sub(r"<strong>\1</strong>", escaped))
+    bolded = _BOLD.sub(r"<strong>\1</strong>", escaped)
+    return Markup(_ITALIC.sub(r"<em>\1</em>", bolded))
 
 
 def main() -> None:
