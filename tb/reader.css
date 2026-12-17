@@ -120,6 +120,10 @@ a:hover { text-decoration: underline; }
 .tb-section-title { font-size: 1.25rem; margin: 34px 0 8px; padding-top: 22px; border-top: 1px solid var(--line); }
 
 /* Conventions chart: nested, expandable */
+.tb-conv { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
+.tb-conv__title { font-size: 1.25rem; margin: 0; }
+.tb-conv__all[open] > summary { margin-bottom: 10px; }
+.tb-conv__caveat { color: var(--ink-soft); max-width: 72ch; margin: 14px 0 0; }
 .tb-conv__lede { color: var(--ink-soft); max-width: 72ch; margin: 0 0 14px; }
 .tb-conv__chart { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; max-width: 72ch; }
 .tb-conv__group + .tb-conv__group { border-top: 1px solid var(--line); }
